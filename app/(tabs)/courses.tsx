@@ -41,7 +41,7 @@ function durationLabel(d: Course["duration"]): string {
 }
 
 function formatPrice(price?: number): string {
-  if (!price) return "Free";
+  if (price == null || price <= 0) return "";
   return `₦${price.toLocaleString()}`;
 }
 
@@ -225,14 +225,11 @@ export default function CoursesScreen() {
                     </View>
                   ) : null}
 
-                  <Text
-                    style={[
-                      styles.priceLabel,
-                      { color: accent },
-                    ]}
-                  >
-                    {formatPrice(item.price)}
-                  </Text>
+                  {typeof item.price === "number" && item.price > 0 ? (
+                    <Text style={[styles.priceLabel, { color: accent }]}>
+                      {formatPrice(item.price)}
+                    </Text>
+                  ) : null}
                 </View>
 
                 {/* CTA */}
